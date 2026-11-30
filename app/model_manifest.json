@@ -15,9 +15,9 @@
   "records": 3000,
   "train_test_split": "80/20 stratified",
   "random_state": 42,
-  "sklearn_version": "1.8.0",
-  "python_version": "3.13.5",
-  "sha256": "81829499f2ef4b73a2f821484179344d55c59ab95079407ca18702ed4694ee12",
+  "sklearn_version": "1.6.1",
+  "python_version": "3.11.18",
+  "sha256": "36c13c682622a2c7ff0b19d28e9710587c88b20f616e13acd8420e65d229082d",
   "metrics": {
     "classification_report": {
       "0": {
@@ -34,7 +34,7 @@
       },
       "accuracy": 0.8383333333333334,
       "macro avg": {
-        "precision": 0.7179169119502145,
+        "precision": 0.717916911089,
         "recall": 0.6994227994227994,
         "f1-score": 0.7078298585836273,
         "support": 600.0
@@ -46,16 +46,7 @@
         "support": 600.0
       }
     },
-    "confusion_matrix": [
-      [
-        452,
-        43
-      ],
-      [
-        54,
-        51
-      ]
-    ],
+    "confusion_matrix": [[452, 43], [54, 51]],
     "roc_auc": 0.809062049062049
   },
   "limitations": "Synthetic labels; not operationally validated."
