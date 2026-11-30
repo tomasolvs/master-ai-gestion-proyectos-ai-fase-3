@@ -1,0 +1,64 @@
+1
+00:00:00,000 --> 00:00:19,481
+Priorización predictiva de mantenimiento industrial
+Grupo Bimbo · Proyecto aplicado de IA
+
+2
+00:00:19,481 --> 00:00:38,962
+El reto: anticipar fallas y priorizar intervenciones
+antes de que afecten la continuidad operativa.
+
+3
+00:00:38,962 --> 00:00:58,442
+La solución integra datos operativos, preparación,
+entrenamiento, evaluación y exposición mediante API.
+
+4
+00:00:58,442 --> 00:01:17,923
+El flujo parte de variables sintéticas de sensores,
+operación, órdenes de trabajo y criticidad.
+
+5
+00:01:17,923 --> 00:01:37,404
+Se entrenó un Random Forest dentro de un pipeline
+reproducible de preprocesamiento y clasificación.
+
+6
+00:01:37,404 --> 00:01:56,885
+El ROC-AUC obtenido fue 0.8091 en el conjunto
+sintético de evaluación; no representa producción.
+
+7
+00:01:56,885 --> 00:02:16,365
+La matriz de confusión evidencia oportunidades
+de mejora en precisión y recall de la clase positiva.
+
+8
+00:02:16,365 --> 00:02:35,846
+La API expone predicciones, salud del servicio
+y métricas del modelo para integración.
+
+9
+00:02:35,846 --> 00:02:55,327
+El monitoreo contempla desempeño, errores,
+volumen de solicitudes y cambios en los datos.
+
+10
+00:02:55,327 --> 00:03:14,808
+GitHub Actions ejecutó entrenamiento, 10 pruebas
+y construcción Docker: ejecución CI #12 exitosa.
+
+11
+00:03:14,808 --> 00:03:34,288
+El despliegue AWS con ECR y ECS Fargate
+está documentado y preparado, no ejecutado.
+
+12
+00:03:34,288 --> 00:03:53,769
+El caso de negocio plantea beneficios hipotéticos;
+requiere piloto y validación con datos reales.
+
+13
+00:03:53,769 --> 00:04:13,250
+Próximo paso: piloto controlado, monitoreo,
+retroalimentación operativa y mejora continua.
