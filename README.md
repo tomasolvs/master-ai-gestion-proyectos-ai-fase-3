@@ -77,7 +77,7 @@ requirements.txt     dependencias fijadas
 scripts_train.py     entrenamiento explícito
 ```
 
-## Fase 3 — Evolución MLOps/GitOps (rama `fase3`)
+## Fase 3 — Evolución MLOps/GitOps (rama `main`)
 Esta rama evoluciona el código original de Fase 2; no sustituye el modelo ni la interfaz. Se conservan el generador de 3,000 registros sintéticos, las ocho features, Random Forest (250 árboles, max_depth=10, min_samples_leaf=3, seed=42), el contrato FastAPI, el frontend y las pruebas originales.
 
 ### Cambios añadidos
@@ -93,7 +93,9 @@ Esta rama evoluciona el código original de Fase 2; no sustituye el modelo ni la
 - ROC-AUC reproducido: 0.8091.
 - Matriz de confusión: [[452, 43], [54, 51]].
 - Pruebas: 10/10 aprobadas.
-- Integración API probada: `/health`, `/predict`, `/model/metrics`, `/ops/metrics`.
+- Integración API probada localmente con TestClient: `/health`, `/predict`, `/model/metrics`, `/ops/metrics`.
+- Los workflows CI/CD ya están versionados en `.github/workflows/`; su presencia no equivale a una ejecución exitosa. Verificar el resultado en GitHub Actions.
+- Los contadores de `/ops/metrics` son en memoria por proceso y se reinician al reiniciar la aplicación.
 - La salida de predicción sigue siendo recomendación experimental y requiere revisión humana.
 
 ### Reproducción
@@ -109,8 +111,8 @@ docker build -t bimbo-maintenance-ai:1.1.0 .
 docker run --rm -p 8080:8080 bimbo-maintenance-ai:1.1.0
 ```
 
-### Variables de GitHub Actions para AWS
-Configurar `AWS_REGION`, `ECR_REPOSITORY`, `ECS_CLUSTER`, `ECS_SERVICE` y `AWS_DEPLOY_ROLE_ARN` como secrets. Configurar trust OIDC en IAM, task execution role, VPC/subnets, security groups, log group, listener HTTPS y aprobación del environment `production`. La task definition de `infra/ecs-task-definition.json` contiene valores de ejemplo que deben reemplazarse.
+### Configuración de GitHub Actions para AWS
+Configurar `AWS_REGION`, `ECR_REPOSITORY`, `ECS_CLUSTER` y `ECS_SERVICE` como variables del environment `production`; configurar `AWS_DEPLOY_ROLE_ARN` como secret. El despliegue sólo puede ejecutarse después de configurar OIDC/IAM y los recursos AWS requeridos. Configurar trust OIDC en IAM, task execution role, VPC/subnets, security groups, log group, listener HTTPS y aprobación del environment `production`. La task definition de `infra/ecs-task-definition.json` contiene valores de ejemplo que deben reemplazarse.
 
 ### Limitaciones
-Datos y etiquetas sintéticos; no hay telemetría ni CMMS real. Las métricas no acreditan desempeño industrial. No conectar a OT/IT productivo ni automatizar órdenes de trabajo sin validación, aprobación y controles de seguridad.
+No se ha acreditado un despliegue en AWS. Los contadores operacionales son locales al proceso y no persistentes. Datos y etiquetas sintéticos; no hay telemetría ni CMMS real. Las métricas no acreditan desempeño industrial. No conectar a OT/IT productivo ni automatizar órdenes de trabajo sin validación, aprobación y controles de seguridad.
