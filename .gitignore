@@ -1,10 +1,22 @@
+# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
 venv/
+
+# Secrets and local configuration
 .env
 .env.*
 !.env.example
+
+# Logs and OS/editor artifacts
 *.log
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local model/training outputs
+*.tmp
+*.bak
