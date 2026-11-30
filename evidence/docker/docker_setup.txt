@@ -1,0 +1,105 @@
+Last login: Sun Nov 8 22:57:52 on ttys000
+Tomass-MacBook-Pro:~ tomasolvs$ cd Downloads/
+Tomass-MacBook-Pro:Downloads tomasolvs$ cd 081126\ TODDL\ Fase\ 2\ Módulo\ 2\ Gestión\ de\ proyectos\ de\ inteligencia\ artif
+icial
+Tomass-MacBook-Pro:081126 TODDL Fase 2 Módulo 2 Gestión de proyectos de inteligencia artificial tomasolvs$ docker --version
+Tomass-MacBook-Pro:081126 TODDL Fase 2 Módulo 2 Gestión de proyectos de inteligencia artificial tomasolvs$ docker run hello-w
+orld
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pull complete
+d5e71e642bf5: Download complete
+Digest: sha256:c567b231f65614688711a75f31518a064258a51d442117a3e771a3a8fdba78ef
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+Tomass-MacBook-Pro:081126 TODDL Fase 2 Módulo 2 Gestión de proyectos de inteligencia artificial tomasolvs$ ls
+app                      docs                   README.md               scripts_train.py
+Dockerfile               evidence               requirements.txt        tests
+Tomass-MacBook-Pro:081126 TODDL Fase 2 Módulo 2 Gestión de proyectos de inteligencia artificial tomasolvs$ docker build -t bi
+mbo-maintenance-ai:1.0 .
+[+] Building 90.3s (11/11) FINISHED                                                                     docker:desktop-linux
+ => [internal] load build definition from Dockerfile                                                                    0.0s
+ => => transferring dockerfile: 491B                                                                                    0.0s
+ => [internal] load metadata for docker.io/library/python:3.11-slim                                                     1.6s
+ => [internal] load .dockerignore                                                                                       0.0s
+ => => transferring context: 91B                                                                                        0.0s
+ => [1/6] FROM docker.io/library/python:3.11-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7 12.6s
+ => => resolve docker.io/library/python:3.11-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b 0.0s
+ => => sha256:bbe7053e6def9842d628414346e26f25e499463adb6ca48c0c8932e036e44000 249B / 249B                              0.2s
+ => => sha256:7efbce397249e9202b070b8e638baff71160948c640b9a44f2226419a71f410d 14.46MB / 14.46MB                        3.2s
+ => => sha256:53daecf7856e9b7235583f1ec326387aae7d29af3d5cd2efc20246259ab817cc 1.29MB / 1.29MB                          1.9s
+ => => sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 29.86MB / 29.86MB                       10.6s
+ => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41                               1.0s
+ => => extracting sha256:53daecf7856e9b7235583f1ec326387aae7d29af3d5cd2efc20246259ab817cc                               0.1s
+ => => extracting sha256:7efbce397249e9202b070b8e638baff71160948c640b9a44f2226419a71f410d                               0.7s
+ => => extracting sha256:bbe7053e6def9842d628414346e26f25e499463adb6ca48c0c8932e036e44000                               0.0s
+ => [internal] load build context                                                                                       0.2s
+ => => transferring context: 5.57MB                                                                                     0.2s
+ => [2/6] WORKDIR /app                                                                                                  0.3s
+ => [3/6] COPY requirements.txt .                                                                                       0.0s
+ => [4/6] RUN pip install --no-cache-dir -r requirements.txt                                                           51.5s
+ => [5/6] COPY app ./app                                                                                                0.2s
+ => [6/6] COPY tests ./tests                                                                                            0.0s
+ => exporting to image                                                                                                 23.9s
+ => => exporting layers                                                                                                16.5s
+ => => exporting manifest sha256:eb49d5a98355b5f1b1bf55a9ac133165a8c5310d96caa3cb4771f0bd73904543                       0.0s
+ => => exporting config sha256:d9cd77c4fc2dd71b5a54c5ba24343df15c3aa60ff48fd4c364f7d6464875780e                         0.0s
+ => => exporting attestation manifest sha256:8373abf01af25afc6b2106a2bfdde7e9f549d4cc6b7bda3f2ae7b64412b00a2c           0.0s
+ => => exporting manifest list sha256:fb92d9acad0f0501f1227e0b2cdd18abcd95270bd0208b4b0b3738b77b52a444                  0.0s
+ => => naming to docker.io/library/bimbo-maintenance-ai:1.0                                                             0.0s
+ => => unpacking to docker.io/library/bimbo-maintenance-ai:1.0                                                          7.3s
+Tomass-MacBook-Pro:081126 TODDL Fase 2 Módulo 2 Gestión de proyectos de inteligencia artificial tomasolvs$ docker run --rm -p
+ 8080:8080 bimbo-maintenance-ai:1.0
+/usr/local/lib/python3.11/site-packages/sklearn/base.py:380: InconsistentVersionWarning: Trying to unpickle estimator SimpleI
+mputer from version 1.8.0 when using version 1.6.1. This might lead to breaking code or invalid results. Use at your own risk
+. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/sklearn/base.py:380: InconsistentVersionWarning: Trying to unpickle estimator Decisio
+nTreeClassifier from version 1.8.0 when using version 1.6.1. This might lead to breaking code or invalid results. Use at your
+ own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/sklearn/base.py:380: InconsistentVersionWarning: Trying to unpickle estimator RandomF
+orestClassifier from version 1.8.0 when using version 1.6.1. This might lead to breaking code or invalid results. Use at your
+ own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/sklearn/base.py:380: InconsistentVersionWarning: Trying to unpickle estimator Pipelin
+e from version 1.8.0 when using version 1.6.1. This might lead to breaking code or invalid results. Use at your own risk. For
+ more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:39698 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53388 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39492 - "GET /health HTTP/1.1" 200 OK
+INFO:     192.168.65.1:39220 - "GET /health HTTP/1.1" 200 OK
+INFO:     192.168.65.1:56811 - "GET /health HTTP/1.1" 200 OK
+INFO:     192.168.65.1:56811 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51414 - "GET /health HTTP/1.1" 200 OK
+
