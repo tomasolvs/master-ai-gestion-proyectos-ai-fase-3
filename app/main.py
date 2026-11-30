@@ -18,11 +18,22 @@ STARTED = time.time()
 app = FastAPI(
     title="Bimbo Predictive Maintenance Prioritization",
     description="Prototipo académico con datos sintéticos. La IA recomienda; el técnico decide.",
-    version="1.0.0"
+    version="1.1.0"
 )
 model, _, training_metrics = load_model()
 STATIC = Path(__file__).resolve().parent / "static"
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+@app.middleware("http")
+async def observe_http_errors(request, call_next):
+    try:
+        response = await call_next(request)
+        if response.status_code >= 400:
+            COUNTERS["http_errors"] += 1
+        return response
+    except Exception:
+        COUNTERS["http_errors"] += 1
+        raise
 
 @app.get("/", include_in_schema=False)
 def home():
