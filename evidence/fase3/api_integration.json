@@ -1,0 +1,140 @@
+{
+  "health": {
+    "status": "ok",
+    "model_loaded": true,
+    "model_version": "1.1.0"
+  },
+  "prediction_status": 200,
+  "prediction": {
+    "asset_id": "MOTOR-TEST",
+    "failure_probability": 0.5659,
+    "risk_level": "MEDIO",
+    "priority": "P2 - programar revisión",
+    "contributing_signals": [
+      "Temperatura elevada (≥90 °C)",
+      "Vibración elevada (≥7.1 mm/s)",
+      "Órdenes de trabajo frecuentes (≥4 en 90 días)",
+      "Mantenimiento no reciente (≥180 días)",
+      "Criticidad alta del activo (4–5)"
+    ],
+    "recommendation": "Revisar la alerta y validar físicamente el activo. Esta salida no genera órdenes automáticamente.",
+    "human_review_required": true,
+    "data_notice": "Predicción experimental basada en un modelo entrenado con datos sintéticos."
+  },
+  "operational_metrics": {
+    "uptime_seconds": 0.15,
+    "prediction_requests": 2,
+    "risk_levels": {
+      "BAJO": 0,
+      "MEDIO": 2,
+      "ALTO": 0
+    },
+    "http_errors_observed": 0
+  },
+  "model_metrics": {
+    "training_metrics": {
+      "classification_report": {
+        "0": {
+          "precision": 0.8932806324110671,
+          "recall": 0.9131313131313131,
+          "f1-score": 0.903096903096903,
+          "support": 495.0
+        },
+        "1": {
+          "precision": 0.5425531914893617,
+          "recall": 0.4857142857142857,
+          "f1-score": 0.5125628140703518,
+          "support": 105.0
+        },
+        "accuracy": 0.8383333333333334,
+        "macro avg": {
+          "precision": 0.7179169119502145,
+          "recall": 0.6994227994227994,
+          "f1-score": 0.7078298585836273,
+          "support": 600.0
+        },
+        "weighted avg": {
+          "precision": 0.8319033302497687,
+          "recall": 0.8383333333333334,
+          "f1-score": 0.8347534375172566,
+          "support": 600.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          452,
+          43
+        ],
+        [
+          54,
+          51
+        ]
+      ],
+      "roc_auc": 0.809062049062049
+    },
+    "model_manifest": {
+      "model_version": "1.1.0",
+      "algorithm": "RandomForestClassifier",
+      "features": [
+        "temperature_c",
+        "vibration_mm_s",
+        "pressure_bar",
+        "energy_kw",
+        "operating_hours",
+        "work_orders_90d",
+        "days_since_maintenance",
+        "asset_criticality"
+      ],
+      "dataset": "synthetic_generated_seed_42",
+      "records": 3000,
+      "train_test_split": "80/20 stratified",
+      "random_state": 42,
+      "sklearn_version": "1.8.0",
+      "python_version": "3.13.5",
+      "sha256": "81829499f2ef4b73a2f821484179344d55c59ab95079407ca18702ed4694ee12",
+      "metrics": {
+        "classification_report": {
+          "0": {
+            "precision": 0.8932806324110671,
+            "recall": 0.9131313131313131,
+            "f1-score": 0.903096903096903,
+            "support": 495.0
+          },
+          "1": {
+            "precision": 0.5425531914893617,
+            "recall": 0.4857142857142857,
+            "f1-score": 0.5125628140703518,
+            "support": 105.0
+          },
+          "accuracy": 0.8383333333333334,
+          "macro avg": {
+            "precision": 0.7179169119502145,
+            "recall": 0.6994227994227994,
+            "f1-score": 0.7078298585836273,
+            "support": 600.0
+          },
+          "weighted avg": {
+            "precision": 0.8319033302497687,
+            "recall": 0.8383333333333334,
+            "f1-score": 0.8347534375172566,
+            "support": 600.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            452,
+            43
+          ],
+          [
+            54,
+            51
+          ]
+        ],
+        "roc_auc": 0.809062049062049
+      },
+      "limitations": "Synthetic labels; not operationally validated."
+    },
+    "data_mode": "synthetic",
+    "operationally_validated": false
+  }
+}

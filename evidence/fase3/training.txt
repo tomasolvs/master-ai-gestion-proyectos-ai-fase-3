@@ -1,0 +1,4 @@
+Modelo entrenado y guardado.
+ROC-AUC: 0.8091
+Matriz de confusión: [[452, 43], [54, 51]]
+
