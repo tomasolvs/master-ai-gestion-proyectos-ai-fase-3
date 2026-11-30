@@ -61,4 +61,4 @@ requiere piloto y validación con datos reales.
 13
 00:03:53,769 --> 00:04:13,250
 Próximo paso: piloto controlado, monitoreo,
-retroalimentación operativa y mejora continua.
+retroalimentación operativa y mejora continua
