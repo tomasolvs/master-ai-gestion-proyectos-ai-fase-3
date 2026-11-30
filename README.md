@@ -78,7 +78,10 @@ El CD de AWS está preparado a nivel de workflow y documentación, pero **no se 
 - [Guion de entrevista](interview/Guion_Entrevista_Fase3.pdf)
 - [Portfolio técnico-estratégico (PPTX)](portfolio/Portfolio_Tecnico_Estrategico_Fase3.pptx)
 - [Subtítulos de la simulación de entrevista (SRT)](interview/Simulacion_Entrevista_Fase3_Sin_Voz.srt)
-- El video final sin voz, con subtítulos y música instrumental original, se entrega en el paquete descargable externo; no está versionado en este repositorio.
+- [Video final de simulación de entrevista (MP4, subtitulado y sin voz)](interview/Entrevista_Fase3_subtitulado.mp4)
+- [Subtítulos editables (SRT)](interview/Simulacion_Entrevista_Fase3_Sin_Voz.srt)
+
+El MP4 final está versionado directamente en este repositorio en `interview/Entrevista_Fase3_subtitulado.mp4`.
 
 ### Configuración AWS
 
