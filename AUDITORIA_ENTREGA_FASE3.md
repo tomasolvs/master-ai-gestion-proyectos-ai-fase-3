@@ -2,7 +2,7 @@
 **Proyecto:** Priorización predictiva de mantenimiento — Grupo Bimbo  
 **Fecha de corte:** 30/11/2026  
 **Rama auditada:** `main`  
-**HEAD auditado:** `5fc7272bde4df945812ceb161f65e6d950889659`
+**HEAD auditado al iniciar esta actualización:** `bdc84fdaec9b3016cae2d3ab6fc57e2c4be3065d`
 
 ## Dictamen ejecutivo
 La entrega tiene una base técnica reproducible y evidencia verificable de integración continua. No debe presentarse como un sistema desplegado en producción: el CD a AWS está preparado, pero no ejecutado. Los datos y etiquetas son sintéticos, por lo que las métricas no demuestran desempeño industrial.
@@ -36,7 +36,7 @@ La entrega tiene una base técnica reproducible y evidencia verificable de integ
 ## Paquete de entrega
 - Repositorio de código y workflows: https://github.com/tomasolvs/master-ai-gestion-proyectos-ai-fase-3
 - CI #20: https://github.com/tomasolvs/master-ai-gestion-proyectos-ai-fase-3/actions/runs/46357286776
-- Documentos, portfolio y video final: incluidos en el paquete ZIP descargable que acompaña esta auditoría. El MP4 final no está versionado en GitHub; no debe confundirse con el SRT, que sí está en el repositorio.
+- Documentos y portfolio: incluidos en el paquete ZIP descargable. El video final MP4 ya está versionado en GitHub en [`interview/Entrevista_Fase3_subtitulado.mp4`](interview/Entrevista_Fase3_subtitulado.mp4); los subtítulos editables están en [`interview/Simulacion_Entrevista_Fase3_Sin_Voz.srt`](interview/Simulacion_Entrevista_Fase3_Sin_Voz.srt).
 
 ## Checklist antes de presentar
 - [x] Código fuente, API, modelo, frontend y pruebas en `main`.
@@ -45,6 +45,6 @@ La entrega tiene una base técnica reproducible y evidencia verificable de integ
 - [x] Docker build de Fase 3 en CI.
 - [x] Documentación técnica, MLOps/GitOps y manual AWS.
 - [x] Portfolio PPTX/PDF y guion de entrevista en paquete.
-- [x] Video final sin voz y subtítulos en paquete.
+- [x] Video final MP4 versionado en `interview/Entrevista_Fase3_subtitulado.mp4` y subtítulos SRT versionados.
 - [x] Limitaciones y estado real de AWS declarados.
 - [ ] Despliegue AWS real y monitoreo persistente: fuera del alcance ejecutado.
