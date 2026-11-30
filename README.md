@@ -63,9 +63,9 @@ Esta rama evoluciona el código original de Fase 2. Se conservan el generador si
 
 ### Evidencia de CI
 
-La ejecución **CI #12** terminó en estado **Success**; completó entrenamiento, 10 pruebas y construcción de la imagen Docker, y publicó el artefacto `model-manifest`.
+La ejecución más reciente verificada al cierre de esta auditoría, **CI #20**, terminó en estado **Success** sobre el HEAD de `main`; completó entrenamiento, 10 pruebas, construcción de la imagen Docker y publicación del artefacto `model-manifest`.
 
-- [Consultar ejecución CI #12](https://github.com/tomasolvs/master-ai-gestion-proyectos-ai-fase-3/actions/runs/46354736846)
+- [Consultar ejecución CI #12](https://github.com/tomasolvs/master-ai-gestion-proyectos-ai-fase-3/actions/runs/46357286776)
 - [Consultar workflows](.github/workflows/)
 
 El CD de AWS está preparado a nivel de workflow y documentación, pero **no se ha ejecutado un despliegue en AWS**. No se deben interpretar los archivos de infraestructura como evidencia de recursos cloud activos.
@@ -78,6 +78,7 @@ El CD de AWS está preparado a nivel de workflow y documentación, pero **no se 
 - [Guion de entrevista](interview/Guion_Entrevista_Fase3.pdf)
 - [Portfolio técnico-estratégico (PPTX)](portfolio/Portfolio_Tecnico_Estrategico_Fase3.pptx)
 - [Subtítulos de la simulación de entrevista (SRT)](interview/Simulacion_Entrevista_Fase3_Sin_Voz.srt)
+- El video final sin voz, con subtítulos y música instrumental original, se entrega en el paquete descargable externo; no está versionado en este repositorio.
 
 ### Configuración AWS
 
@@ -105,3 +106,8 @@ infra/               task definition ECS
 interview/           guion y subtítulos
 portfolio/           presentación ejecutiva
 ```
+
+
+## Auditoría final de entrega
+
+Consulta [AUDITORIA_ENTREGA_FASE3.md](AUDITORIA_ENTREGA_FASE3.md) para la matriz de cumplimiento de la rúbrica, evidencias verificadas y limitaciones pendientes. La fuente de código es este repositorio; los documentos y el video final se incluyen en el paquete de entrega descargable.
