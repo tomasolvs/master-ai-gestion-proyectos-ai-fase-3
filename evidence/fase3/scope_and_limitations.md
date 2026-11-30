@@ -6,6 +6,6 @@
 - API/frontend-backend: integración validada con TestClient; /health y /predict respondieron correctamente.
 - Se añadieron manifiesto/hash de modelo, controles de calidad de datos, endpoint /ops/metrics, logs JSON, CI GitHub Actions, CD AWS ECR/ECS y task definition.
 - Docker Engine no está disponible en este entorno de generación: no se afirma que la imagen Fase 3 se haya construido o ejecutado aquí. Fase 2 sí contiene evidencia aportada de Docker build/run.
-- No se ejecutó GitHub Actions ni se desplegaron recursos AWS; se entregan workflows configurables.
+- Los workflows CI/CD están versionados en el repositorio; no se afirma que GitHub Actions haya terminado exitosamente ni que se hayan desplegado recursos AWS.
 - Los datos/etiquetas son sintéticos; el modelo no está validado para mantenimiento real ni para decisiones de seguridad industrial.
-- No se hizo push al repositorio remoto. Se entrega rama Git local exportable como bundle.
+- El repositorio Fase 3 está publicado en GitHub en la rama `main`; el historial remoto es la fuente de verdad.
